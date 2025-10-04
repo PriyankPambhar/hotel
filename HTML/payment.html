@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="ARJUN HOTEL">
+    <meta name="keywords" content="Hotel-Room,Booking,Online,Payment,Secure,India,Tour,5-Star">
+    <meta name="description" content="Secure payment gateway for ARJUN Hotel room bookings with multiple payment options.">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Secure Payment | ARJUN HOTEL</title>
+
+    <link rel="stylesheet" href="../CSS/payment.css">
+    <script src="../JS/payment.js" type="text/javascript" defer="true"></script>
+    <link rel="shortcut icon" href="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" type="image/x-icon">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body onload="setPage()">
+    <div class="payment-container">
+        <!-- Header -->
+        <div class="payment-header">
+            <img src="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" alt="ARJUN HOTEL" class="logo">
+            <h1>Secure Payment Gateway</h1>
+            <p>Complete your booking with our secure payment system</p>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="booking-summary">
+            <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+            <div class="summary-details">
+                <div class="summary-item">
+                    <span>Hotel:</span>
+                    <span id="summary-venue">Loading...</span>
+                </div>
+                <div class="summary-item">
+                    <span>Package:</span>
+                    <span id="summary-package">Loading...</span>
+                </div>
+                <div class="summary-item">
+                    <span>Rooms:</span>
+                    <span id="summary-rooms">Loading...</span>
+                </div>
+                <div class="summary-item">
+                    <span>Guests:</span>
+                    <span id="summary-guests">Loading...</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Amount:</span>
+                    <span id="summary-total">₹0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+            <h3><i class="fas fa-credit-card"></i> Choose Payment Method</h3>
+            
+            <div class="payment-options">
+                <!-- Credit/Debit Card -->
+                <div class="payment-option active" data-method="card">
+                    <div class="option-header">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Credit/Debit Card</span>
+                        <div class="card-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fab fa-cc-discover"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI -->
+                <div class="payment-option" data-method="upi">
+                    <div class="option-header">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>UPI Payment</span>
+                        <div class="upi-icons">
+                            <span class="upi-text">GPay</span>
+                            <span class="upi-text">PhonePe</span>
+                            <span class="upi-text">Paytm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Net Banking -->
+                <div class="payment-option" data-method="netbanking">
+                    <div class="option-header">
+                        <i class="fas fa-university"></i>
+                        <span>Net Banking</span>
+                        <div class="bank-icons">
+                            <span class="bank-text">SBI</span>
+                            <span class="bank-text">HDFC</span>
+                            <span class="bank-text">ICICI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Wallets -->
+                <div class="payment-option" data-method="wallet">
+                    <div class="option-header">
+                        <i class="fas fa-wallet"></i>
+                        <span>Digital Wallets</span>
+                        <div class="wallet-icons">
+                            <i class="fab fa-cc-paypal"></i>
+                            <span class="wallet-text">Paytm</span>
+                            <span class="wallet-text">Amazon Pay</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Forms -->
+        <div class="payment-forms">
+            <!-- Card Payment Form -->
+            <div class="payment-form active" id="card-form">
+                <h4>Card Details</h4>
+                <form name="cardForm">
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" name="cardName" placeholder="Enter name as on card" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expMonth">Expiry Month</label>
+                            <select id="expMonth" name="expMonth" required>
+                                <option value="">MM</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expYear">Expiry Year</label>
+                            <select id="expYear" name="expYear" required>
+                                <option value="">YYYY</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- UPI Payment Form -->
+            <div class="payment-form" id="upi-form">
+                <h4>UPI Payment</h4>
+                <form name="upiForm">
+                    <div class="form-group">
+                        <label for="upiId">UPI ID</label>
+                        <input type="text" id="upiId" name="upiId" placeholder="yourname@paytm" required>
+                    </div>
+                    <div class="upi-apps">
+                        <button type="button" class="upi-app" data-app="gpay">
+                            <i class="fab fa-google-pay"></i>
+                            <span>Google Pay</span>
+                        </button>
+                        <button type="button" class="upi-app" data-app="phonepe">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>PhonePe</span>
+                        </button>
+                        <button type="button" class="upi-app" data-app="paytm">
+                            <i class="fas fa-wallet"></i>
+                            <span>Paytm</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Net Banking Form -->
+            <div class="payment-form" id="netbanking-form">
+                <h4>Select Your Bank</h4>
+                <form name="netbankingForm">
+                    <div class="bank-grid">
+                        <button type="button" class="bank-option" data-bank="sbi">
+                            <span>State Bank of India</span>
+                        </button>
+                        <button type="button" class="bank-option" data-bank="hdfc">
+                            <span>HDFC Bank</span>
+                        </button>
+                        <button type="button" class="bank-option" data-bank="icici">
+                            <span>ICICI Bank</span>
+                        </button>
+                        <button type="button" class="bank-option" data-bank="axis">
+                            <span>Axis Bank</span>
+                        </button>
+                        <button type="button" class="bank-option" data-bank="kotak">
+                            <span>Kotak Mahindra</span>
+                        </button>
+                        <button type="button" class="bank-option" data-bank="pnb">
+                            <span>Punjab National Bank</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Wallet Form -->
+            <div class="payment-form" id="wallet-form">
+                <h4>Digital Wallets</h4>
+                <form name="walletForm">
+                    <div class="wallet-grid">
+                        <button type="button" class="wallet-option" data-wallet="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                        </button>
+                        <button type="button" class="wallet-option" data-wallet="paytm">
+                            <i class="fas fa-wallet"></i>
+                            <span>Paytm Wallet</span>
+                        </button>
+                        <button type="button" class="wallet-option" data-wallet="amazonpay">
+                            <i class="fab fa-amazon-pay"></i>
+                            <span>Amazon Pay</span>
+                        </button>
+                        <button type="button" class="wallet-option" data-wallet="mobikwik">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>MobiKwik</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security Info -->
+        <div class="security-info">
+            <div class="security-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SSL Secured</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <span>256-bit Encryption</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>PCI Compliant</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Button -->
+        <div class="payment-actions">
+            <div class="error-message" id="payment-error"></div>
+            <button type="button" class="pay-button" onclick="processPayment()">
+                <i class="fas fa-credit-card"></i>
+                <span>Pay Securely</span>
+                <span class="amount" id="pay-amount">₹0</span>
+            </button>
+            <p class="payment-note">
+                <i class="fas fa-info-circle"></i>
+                Your payment is secured with bank-level encryption
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
+

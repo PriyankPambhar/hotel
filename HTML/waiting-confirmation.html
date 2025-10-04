@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting for Confirmation | ARJUN HOTEL</title>
+    <link rel="shortcut icon" href="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/waiting-confirmation.css">
+</head>
+<body>
+    <div class="container">
+        <div class="confirmation-box">
+            <div class="header">
+                <img src="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" alt="Hotel Logo" class="logo">
+                <h1>Payment Successful!</h1>
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            
+            <div class="content">
+                <h2>Waiting for Booking Confirmation</h2>
+                <p>Thank you for your payment. Your booking request has been received and is being processed.</p>
+                
+                <div class="booking-info" id="bookingInfo">
+                    <h3>Booking Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Booking ID:</span>
+                            <span class="value" id="bookingId">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Guest Name:</span>
+                            <span class="value" id="guestName">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Hotel Venue:</span>
+                            <span class="value" id="hotelVenue">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Check-in Date:</span>
+                            <span class="value" id="checkInDate">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Number of Rooms:</span>
+                            <span class="value" id="numRooms">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Total Amount:</span>
+                            <span class="value" id="totalAmount">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-section">
+                    <div class="status-indicator">
+                        <div class="spinner"></div>
+                        <span id="statusText">Checking room availability...</span>
+                    </div>
+                    
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                            <span>Payment Received</span>
+                        </div>
+                        <div class="step active" id="availabilityStep">
+                            <div class="step-icon"><i class="fas fa-search"></i></div>
+                            <span>Checking Availability</span>
+                        </div>
+                        <div class="step" id="confirmationStep">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <span>Booking Confirmed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <div class="result-message" id="resultMessage"></div>
+                    <div class="action-buttons" id="actionButtons"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../JS/waiting-confirmation.js"></script>
+</body>
+</html>

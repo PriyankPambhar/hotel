@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | ARJUN HOTEL</title>
+    <link rel="shortcut icon" href="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../CSS/owner-dashboard.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" alt="Hotel Logo" class="logo">
+                <h2>Owner Login</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+            <div class="login-info">
+                <p><strong>Default Credentials:</strong></p>
+                <p>Email: admin@arjunhotel.com</p>
+                <p>Password: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <img src="../IMAGES/Gemini_Generated_Image_akabd6akabd6akab.png" alt="Hotel Logo" class="header-logo">
+                <h1>ARJUN HOTEL - Owner Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span id="welcomeMessage">Welcome, Owner</span>
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <div class="sidebar-brand"><i class="fas fa-hotel"></i><span>ARJUN HOTEL</span></div>
+                <nav class="sidebar-nav">
+                    <button class="nav-btn active" data-section="overview"><i class="fas fa-gauge-high"></i> Overview</button>
+                    <button class="nav-btn" data-section="rooms"><i class="fas fa-bed"></i> Rooms</button>
+                    <button class="nav-btn" data-section="bookings"><i class="fas fa-calendar-check"></i> Bookings</button>
+                    <button class="nav-btn" data-section="checkin-checkout"><i class="fas fa-door-open"></i> Check-in / Check-out</button>
+                    <button class="nav-btn" data-section="pricing"><i class="fas fa-rupee-sign"></i> Pricing</button>
+                    <button class="nav-btn" data-section="analytics"><i class="fas fa-chart-bar"></i> Reports</button>
+                    <button class="nav-btn" data-section="ai-insights"><i class="fas fa-brain"></i> AI Insights</button>
+                    <button class="nav-btn" data-section="ai-assistant"><i class="fas fa-robot"></i> AI Assistant</button>
+                    <button class="nav-btn" data-section="customers"><i class="fas fa-users"></i> Customers</button>
+                    <button class="nav-btn" data-section="payments"><i class="fas fa-credit-card"></i> Payments</button>
+                    <button class="nav-btn" data-section="settings"><i class="fas fa-gear"></i> Settings</button>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <h2>Dashboard Overview</h2>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingBookings">0</h3>
+                            <p>Pending Bookings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="confirmedBookings">0</h3>
+                            <p>Confirmed Bookings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="recent-bookings">
+                    <h3>Recent Bookings</h3>
+                    <div id="recentBookingsList" class="booking-list">
+                        <!-- Recent bookings will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Booking Management</h2>
+                    <div class="filters">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select id="venueFilter">
+                            <option value="">All Venues</option>
+                            <option value="Matheran">Matheran</option>
+                            <option value="Kashmir">Kashmir</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Surat">Surat</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Diu">Diu</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                        <input type="date" id="dateFilter">
+                        <button id="refreshBtn" class="btn btn-primary">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="booking-tabs">
+                    <button class="tab-btn active" data-booking-scope="today">Today</button>
+                    <button class="tab-btn" data-booking-scope="upcoming">Upcoming</button>
+                    <button class="tab-btn" data-booking-scope="past">Past</button>
+                    <button class="tab-btn" data-booking-scope="all">All</button>
+                </div>
+
+                <div class="bookings-table-container">
+                    <table id="bookingsTable" class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Guest Name</th>
+                                <th>Email</th>
+                                <th>Venue</th>
+                                <th>Package</th>
+                                <th>Rooms</th>
+                                <th>Guests</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Bookings will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Room Management Section -->
+            <section id="rooms" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Room Management</h2>
+                    <div class="filters">
+                        <select id="venueRoomFilter">
+                            <option value="">Select Venue</option>
+                            <option value="Matheran">Matheran</option>
+                            <option value="Kashmir">Kashmir</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Surat">Surat</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Diu">Diu</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                        <select id="roomTypeFilter">
+                            <option value="">All Room Types</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                        <select id="roomStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="available">Available</option>
+                            <option value="occupied">Occupied</option>
+                            <option value="cleaning_required">Cleaning Required</option>
+                            <option value="maintenance">Under Maintenance</option>
+                            <option value="out_of_order">Out of Order</option>
+                        </select>
+                        <button id="loadRoomsBtn" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Load Rooms
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room Category Summary -->
+                <div class="room-category-summary">
+                    <h3>Room Categories Overview</h3>
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Category cards will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Room Summary Cards -->
+                <div class="room-summary-grid" id="roomSummaryGrid">
+                    <!-- Room summary cards will be loaded here -->
+                </div>
+
+                <!-- Detailed Room View -->
+                <div class="room-details" id="roomDetails" style="display: none;">
+                    <h3 id="selectedVenueName">Room Details</h3>
+                    
+                    <div class="room-status-tabs">
+                        <button class="tab-btn active" data-status="all">All Rooms</button>
+                        <button class="tab-btn available-tab" data-status="available">Available</button>
+                        <button class="tab-btn occupied-tab" data-status="occupied">Occupied</button>
+                        <button class="tab-btn cleaning-tab" data-status="cleaning_required">Cleaning</button>
+                        <button class="tab-btn maintenance-tab" data-status="maintenance">Maintenance</button>
+                        <button class="tab-btn outoforder-tab" data-status="out_of_order">Out of Order</button>
+                    </div>
+
+                    <div class="rooms-grid" id="roomsGrid">
+                        <!-- Individual room cards will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Room quick actions -->
+                <div class="room-actions-bar">
+                    <div class="inline-form-group">
+                        <input type="text" id="newRoomNumber" placeholder="Room Number">
+                        <select id="newRoomType">
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                        <button id="addRoomBtn" class="btn btn-success"><i class="fas fa-plus"></i> Add Room</button>
+                        <button id="removeRoomBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Remove Room</button>
+                    </div>
+                    <div class="maintenance-actions">
+                        <button id="maintenanceBtn" class="btn btn-warning"><i class="fas fa-tools"></i> Maintenance</button>
+                        <button id="cleaningBtn" class="btn btn-info"><i class="fas fa-broom"></i> Cleaning</button>
+                        <button id="completeMaintenanceBtn" class="btn btn-success"><i class="fas fa-check-circle"></i> Complete Maintenance</button>
+                    </div>
+                </div>
+
+                <!-- Room Maintenance Modal -->
+                <div id="maintenanceModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Room Maintenance</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <form id="maintenanceForm">
+                            <input type="hidden" id="maintenanceRoomId">
+                            <div class="form-group">
+                                <label for="maintenanceStatus">Status:</label>
+                                <select id="maintenanceStatus" required>
+                                    <option value="available">Available</option>
+                                    <option value="cleaning_required">Cleaning Required</option>
+                                    <option value="maintenance">Under Maintenance</option>
+                                    <option value="out_of_order">Out of Order</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="maintenanceType">Maintenance Type:</label>
+                                <select id="maintenanceType">
+                                    <option value="">Select Type</option>
+                                    <option value="cleaning">Regular Cleaning</option>
+                                    <option value="deep_cleaning">Deep Cleaning</option>
+                                    <option value="plumbing">Plumbing</option>
+                                    <option value="electrical">Electrical</option>
+                                    <option value="hvac">HVAC</option>
+                                    <option value="furniture">Furniture Repair</option>
+                                    <option value="painting">Painting</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="maintenanceNotes">Notes:</label>
+                                <textarea id="maintenanceNotes" rows="3" placeholder="Enter maintenance details..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Update Status</button>
+                                <button type="button" class="btn btn-secondary" onclick="closeMaintenanceModal()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Check-in/Check-out Section -->
+            <section id="checkin-checkout" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Check-in / Check-out Management</h2>
+                    <div class="filters">
+                        <select id="checkinVenueFilter">
+                            <option value="">All Venues</option>
+                            <option value="Matheran">Matheran</option>
+                            <option value="Kashmir">Kashmir</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Surat">Surat</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Diu">Diu</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                        <select id="checkinStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="confirmed">Ready for Check-in</option>
+                            <option value="checked_in">Checked In</option>
+                            <option value="checked_out">Checked Out</option>
+                        </select>
+                        <input type="date" id="checkinDateFilter">
+                        <button id="refreshCheckinBtn" class="btn btn-primary">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="checkin-stats">
+                    <div class="stat-card checkin-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingCheckins">0</h3>
+                            <p>Pending Check-ins</p>
+                        </div>
+                    </div>
+                    <div class="stat-card checkout-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-door-closed"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingCheckouts">0</h3>
+                            <p>Pending Check-outs</p>
+                        </div>
+                    </div>
+                    <div class="stat-card occupied-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="currentGuests">0</h3>
+                            <p>Current Guests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Check-in/Check-out Table -->
+                <div class="checkin-table-container">
+                    <table id="checkinTable" class="checkin-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Guest Name</th>
+                                <th>Venue</th>
+                                <th>Room Numbers</th>
+                                <th>Check-in Date</th>
+                                <th>Check-out Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="checkinTableBody">
+                            <!-- Check-in/Check-out data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Price Management Section -->
+            <section id="pricing" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Price Management</h2>
+                    <button id="addPriceBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Update Prices
+                    </button>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Current Pricing</h3>
+                        <div class="price-table-container">
+                            <table id="priceTable" class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Venue</th>
+                                        <th>Package Type</th>
+                                        <th>Price per Room</th>
+                                        <th>Last Updated</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="priceTableBody">
+                                    <!-- Price data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="dashboard-section">
+                <h2>Analytics & Reports</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Top Venues</h3>
+                        <div id="topVenues" class="venue-list">
+                            <!-- Top venues will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Booking Status Distribution</h3>
+                        <div id="statusDistribution" class="status-chart">
+                            <!-- Status distribution will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Revenue Trend</h3>
+                        <canvas id="revenueChart" height="120"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Occupancy Rate</h3>
+                        <canvas id="occupancyChart" height="120"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Customer Demographics</h3>
+                        <canvas id="demographicsChart" height="120"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights Section -->
+            <section id="ai-insights" class="dashboard-section">
+                <h2>AI-Powered Insights</h2>
+                
+                <div class="ai-insights-grid">
+                    <!-- Smart Recommendations -->
+                    <div class="ai-card">
+                        <div class="ai-card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Smart Recommendations</h3>
+                        </div>
+                        <div class="ai-card-content">
+                            <div id="smartRecommendations" class="recommendations-list">
+                                <div class="recommendation-item">
+                                    <div class="recommendation-icon success">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="recommendation-text">
+                                        <h4>Increase Mumbai prices by 15%</h4>
+                                        <p>High demand detected for Mumbai venue. Suggested price increase could boost revenue by ₹45,000/month.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation-item">
+                                    <div class="recommendation-icon warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="recommendation-text">
+                                        <h4>Low occupancy in Diu</h4>
+                                        <p>Consider promotional offers for Diu venue. Current occupancy: 45%. Target: 70%.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation-item">
+                                    <div class="recommendation-icon info">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                    <div class="recommendation-text">
+                                        <h4>Peak season approaching</h4>
+                                        <p>December bookings up 120%. Consider dynamic pricing for holiday season.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Predictive Analytics -->
+                    <div class="ai-card">
+                        <div class="ai-card-header">
+                            <i class="fas fa-crystal-ball"></i>
+                            <h3>Predictive Analytics</h3>
+                        </div>
+                        <div class="ai-card-content">
+                            <div class="prediction-metrics">
+                                <div class="prediction-item">
+                                    <div class="prediction-value">₹2,45,000</div>
+                                    <div class="prediction-label">Predicted Revenue (Next Month)</div>
+                                    <div class="prediction-trend positive">+18% vs last month</div>
+                                </div>
+                                <div class="prediction-item">
+                                    <div class="prediction-value">78%</div>
+                                    <div class="prediction-label">Expected Occupancy Rate</div>
+                                    <div class="prediction-trend positive">+12% vs last month</div>
+                                </div>
+                                <div class="prediction-item">
+                                    <div class="prediction-value">156</div>
+                                    <div class="prediction-label">Forecasted Bookings</div>
+                                    <div class="prediction-trend positive">+25% vs last month</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market Analysis -->
+                    <div class="ai-card">
+                        <div class="ai-card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Market Intelligence</h3>
+                        </div>
+                        <div class="ai-card-content">
+                            <div class="market-insights">
+                                <div class="insight-item">
+                                    <h4>Competitor Analysis</h4>
+                                    <p>Your prices are 8% below market average. Opportunity for revenue optimization.</p>
+                                    <div class="insight-chart">
+                                        <div class="chart-bar" style="width: 85%;">Your Hotel</div>
+                                        <div class="chart-bar competitor" style="width: 92%;">Market Average</div>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <h4>Demand Forecast</h4>
+                                    <p>High demand expected for Kashmir (Winter season) and Kerala (Tourist season).</p>
+                                    <div class="demand-indicators">
+                                        <span class="demand-high">Kashmir: High</span>
+                                        <span class="demand-high">Kerala: High</span>
+                                        <span class="demand-medium">Mumbai: Medium</span>
+                                        <span class="demand-low">Diu: Low</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Behavior Analysis -->
+                    <div class="ai-card">
+                        <div class="ai-card-header">
+                            <i class="fas fa-users-cog"></i>
+                            <h3>Customer Behavior AI</h3>
+                        </div>
+                        <div class="ai-card-content">
+                            <div class="behavior-insights">
+                                <div class="behavior-metric">
+                                    <h4>Booking Patterns</h4>
+                                    <ul>
+                                        <li>Peak booking time: 2-4 PM</li>
+                                        <li>Average advance booking: 12 days</li>
+                                        <li>Preferred stay duration: 2-3 nights</li>
+                                        <li>Most popular package: Deluxe (45%)</li>
+                                    </ul>
+                                </div>
+                                <div class="behavior-metric">
+                                    <h4>Customer Segments</h4>
+                                    <div class="segment-list">
+                                        <div class="segment-item">
+                                            <span class="segment-name">Business Travelers</span>
+                                            <span class="segment-percentage">35%</span>
+                                        </div>
+                                        <div class="segment-item">
+                                            <span class="segment-name">Leisure Tourists</span>
+                                            <span class="segment-percentage">45%</span>
+                                        </div>
+                                        <div class="segment-item">
+                                            <span class="segment-name">Event Organizers</span>
+                                            <span class="segment-percentage">20%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant Section -->
+            <section id="ai-assistant" class="dashboard-section">
+                <h2>AI Assistant</h2>
+                
+                <div class="ai-assistant-container">
+                    <div class="ai-chat-panel">
+                        <div class="chat-header">
+                            <div class="ai-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="ai-info">
+                                <h3>ARJUN AI Assistant</h3>
+                                <p class="ai-status">Online • Ready to help</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI assistant. I can help you with:</p>
+                                    <ul>
+                                        <li>Analyzing booking trends and patterns</li>
+                                        <li>Optimizing room prices and availability</li>
+                                        <li>Generating business insights and reports</li>
+                                        <li>Predicting demand and revenue</li>
+                                        <li>Managing customer relationships</li>
+                                    </ul>
+                                    <p>What would you like to know about your hotel business?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <input type="text" id="chatInput" placeholder="Ask me anything about your hotel business..." />
+                            <button id="sendMessage" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-quick-actions">
+                        <h3>Quick AI Actions</h3>
+                        <div class="quick-actions-grid">
+                            <button class="quick-ai-btn" onclick="askAI('revenue-optimization')">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Revenue Optimization</span>
+                            </button>
+                            <button class="quick-ai-btn" onclick="askAI('demand-forecast')">
+                                <i class="fas fa-crystal-ball"></i>
+                                <span>Demand Forecast</span>
+                            </button>
+                            <button class="quick-ai-btn" onclick="askAI('pricing-strategy')">
+                                <i class="fas fa-tags"></i>
+                                <span>Pricing Strategy</span>
+                            </button>
+                            <button class="quick-ai-btn" onclick="askAI('customer-analysis')">
+                                <i class="fas fa-users"></i>
+                                <span>Customer Analysis</span>
+                            </button>
+                            <button class="quick-ai-btn" onclick="askAI('operational-efficiency')">
+                                <i class="fas fa-cogs"></i>
+                                <span>Operational Tips</span>
+                            </button>
+                            <button class="quick-ai-btn" onclick="askAI('market-trends')">
+                                <i class="fas fa-trending-up"></i>
+                                <span>Market Trends</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers" class="dashboard-section">
+                <div class="customers-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> Customer Management</h2>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="customerSearch" placeholder="Search customers...">
+                            </div>
+                            <button id="refreshCustomers" class="btn btn-primary">
+                                <i class="fas fa-refresh"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="customers-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalCustomers">0</h3>
+                                <p>Total Customers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+                            <div class="stat-info">
+                                <h3 id="newCustomers">0</h3>
+                                <p>New This Month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="stat-info">
+                                <h3 id="vipCustomers">0</h3>
+                                <p>VIP Customers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+                            <div class="stat-info">
+                                <h3 id="loyalCustomers">0</h3>
+                                <p>Loyal Customers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="customers-table-container">
+                        <table class="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Total Bookings</th>
+                                    <th>Total Spent</th>
+                                    <th>Last Visit</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <!-- Customer data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payments Section -->
+            <section id="payments" class="dashboard-section">
+                <div class="payments-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-credit-card"></i> Transaction Manager</h2>
+                        <div class="header-actions">
+                            <select id="paymentFilter" class="form-control">
+                                <option value="all">All Transactions</option>
+                                <option value="completed">Completed</option>
+                                <option value="pending">Pending</option>
+                                <option value="failed">Failed</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                            <input type="date" id="paymentDateFilter" class="form-control">
+                            <button id="exportTransactions" class="btn btn-success">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="payment-stats">
+                        <div class="stat-card revenue">
+                            <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalRevenue">₹0</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalTransactions">0</h3>
+                                <p>Total Transactions</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-info">
+                                <h3 id="avgTransaction">₹0</h3>
+                                <p>Average Transaction</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-info">
+                                <h3 id="todayRevenue">₹0</h3>
+                                <p>Today's Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="transactions-table-container">
+                        <table class="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <!-- Transaction data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <div class="settings-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-gear"></i> System Settings</h2>
+                        <p>Configure your hotel management system</p>
+                    </div>
+
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="general">
+                            <i class="fas fa-cog"></i> General
+                        </button>
+                        <button class="settings-tab" data-tab="hotel">
+                            <i class="fas fa-hotel"></i> Hotel Info
+                        </button>
+                        <button class="settings-tab" data-tab="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </button>
+                        <button class="settings-tab" data-tab="security">
+                            <i class="fas fa-shield-alt"></i> Security
+                        </button>
+                        <button class="settings-tab" data-tab="integrations">
+                            <i class="fas fa-plug"></i> Integrations
+                        </button>
+                    </div>
+
+                    <div class="settings-content">
+                        <!-- General Settings -->
+                        <div id="general-settings" class="settings-panel active">
+                            <h3>General Settings</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label for="systemLanguage">System Language</label>
+                                    <select id="systemLanguage" class="form-control">
+                                        <option value="en">English</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="mr">Marathi</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="timezone">Timezone</label>
+                                    <select id="timezone" class="form-control">
+                                        <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                                        <option value="Asia/Mumbai">Asia/Mumbai</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="currency">Currency</label>
+                                    <select id="currency" class="form-control">
+                                        <option value="INR">Indian Rupee (₹)</option>
+                                        <option value="USD">US Dollar ($)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="dateFormat">Date Format</label>
+                                    <select id="dateFormat" class="form-control">
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Info Settings -->
+                        <div id="hotel-settings" class="settings-panel">
+                            <h3>Hotel Information</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item full-width">
+                                    <label for="hotelName">Hotel Name</label>
+                                    <input type="text" id="hotelName" class="form-control" value="ARJUN HOTEL">
+                                </div>
+                                <div class="setting-item full-width">
+                                    <label for="hotelAddress">Address</label>
+                                    <textarea id="hotelAddress" class="form-control" rows="3">123 Hotel Street, Mumbai, Maharashtra, India</textarea>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="hotelPhone">Phone</label>
+                                    <input type="tel" id="hotelPhone" class="form-control" value="+91 12345 67890">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="hotelEmail">Email</label>
+                                    <input type="email" id="hotelEmail" class="form-control" value="info@arjunhotel.com">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="checkInTime">Check-in Time</label>
+                                    <input type="time" id="checkInTime" class="form-control" value="14:00">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="checkOutTime">Check-out Time</label>
+                                    <input type="time" id="checkOutTime" class="form-control" value="11:00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div id="notifications-settings" class="settings-panel">
+                            <h3>Notification Preferences</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item toggle-item">
+                                    <label for="emailNotifications">Email Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <span class="slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <label for="smsNotifications">SMS Notifications</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="smsNotifications">
+                                        <span class="slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <label for="bookingAlerts">New Booking Alerts</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="bookingAlerts" checked>
+                                        <span class="slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <label for="paymentAlerts">Payment Alerts</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="paymentAlerts" checked>
+                                        <span class="slider"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Settings -->
+                        <div id="security-settings" class="settings-panel">
+                            <h3>Security Settings</h3>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label for="sessionTimeout">Session Timeout (minutes)</label>
+                                    <input type="number" id="sessionTimeout" class="form-control" value="30" min="5" max="480">
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <label for="twoFactorAuth">Two-Factor Authentication</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="twoFactorAuth">
+                                        <span class="slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item full-width">
+                                    <button class="btn btn-warning">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integrations Settings -->
+                        <div id="integrations-settings" class="settings-panel">
+                            <h3>Third-party Integrations</h3>
+                            <div class="integration-cards">
+                                <div class="integration-card">
+                                    <div class="integration-icon">
+                                        <i class="fab fa-google"></i>
+                                    </div>
+                                    <div class="integration-info">
+                                        <h4>Google Analytics</h4>
+                                        <p>Track website visitors and booking patterns</p>
+                                        <button class="btn btn-primary">Connect</button>
+                                    </div>
+                                </div>
+                                <div class="integration-card">
+                                    <div class="integration-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div class="integration-info">
+                                        <h4>WhatsApp Business</h4>
+                                        <p>Send booking confirmations via WhatsApp</p>
+                                        <button class="btn btn-success">Connected</button>
+                                    </div>
+                                </div>
+                                <div class="integration-card">
+                                    <div class="integration-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="integration-info">
+                                        <h4>Payment Gateway</h4>
+                                        <p>Razorpay, Stripe, PayPal integration</p>
+                                        <button class="btn btn-primary">Configure</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button id="saveSettings" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                        <button id="resetSettings" class="btn btn-danger">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                    </div>
+                </div>
+            </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div id="bookingModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Booking Details</h3>
+            <div id="bookingDetails" class="booking-details"></div>
+            <div class="modal-actions">
+                <button id="confirmBookingBtn" class="btn btn-success"><i class="fas fa-check"></i> Confirm</button>
+                <button id="cancelBookingBtn" class="btn btn-danger"><i class="fas fa-times"></i> Cancel</button>
+                <button id="completeBookingBtn" class="btn btn-primary"><i class="fas fa-flag-checkered"></i> Complete</button>
+                <button id="deleteBookingBtn" class="btn btn-warning"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simplified Quick Actions Panel -->
+    <div id="quickActionsPanel" class="quick-actions-panel" style="display: none;">
+        <div class="panel-content">
+            <div class="panel-header">
+                <h3>Quick Actions</h3>
+                <button class="close-panel">&times;</button>
+            </div>
+            <div class="quick-actions-grid">
+                <button class="quick-action-btn" onclick="updateBookingStatus('confirmed')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Confirm Booking</span>
+                </button>
+                <button class="quick-action-btn" onclick="updateBookingStatus('cancelled')">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Cancel Booking</span>
+                </button>
+                <button class="quick-action-btn" onclick="updateBookingStatus('completed')">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span>Complete Booking</span>
+                </button>
+                <button class="quick-action-btn" onclick="showPriceUpdate()">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Update Prices</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Price Update Modal -->
+    <div id="priceModal" class="modal" style="display: none;">
+        <div class="modal-content price-modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3>Update Room Price</h3>
+                </div>
+                <button class="close" onclick="closePriceModal()" aria-label="Close">&times;</button>
+            </div>
+            <form id="priceUpdateForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="quickVenue">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Venue Location
+                        </label>
+                        <select id="quickVenue" class="form-control" required>
+                            <option value="">Choose a venue...</option>
+                            <option value="Matheran">🏔️ Matheran</option>
+                            <option value="Kashmir">🏔️ Kashmir</option>
+                            <option value="Mumbai">🏙️ Mumbai</option>
+                            <option value="Surat">🏙️ Surat</option>
+                            <option value="Kerala">🌴 Kerala</option>
+                            <option value="Diu">🏖️ Diu</option>
+                            <option value="Rajasthan">🏰 Rajasthan</option>
+                            <option value="Chennai">🏙️ Chennai</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quickPackage">
+                            <i class="fas fa-star"></i>
+                            Package Type
+                        </label>
+                        <select id="quickPackage" class="form-control" required>
+                            <option value="">Choose package...</option>
+                            <option value="Silver">⭐ Silver</option>
+                            <option value="Gold">⭐⭐ Gold</option>
+                            <option value="Deluxe">⭐⭐⭐ Deluxe</option>
+                            <option value="Platinum">⭐⭐⭐⭐ Platinum</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group price-input-group">
+                    <label for="quickPrice">
+                        <i class="fas fa-rupee-sign"></i>
+                        Price per Room
+                    </label>
+                    <div class="price-input-wrapper">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" id="quickPrice" class="form-control price-input" 
+                               placeholder="Enter price" min="500" max="50000" step="100" required>
+                        <div class="price-suggestions">
+                            <button type="button" class="price-suggestion" onclick="setPriceValue(2500)">₹2,500</button>
+                            <button type="button" class="price-suggestion" onclick="setPriceValue(5000)">₹5,000</button>
+                            <button type="button" class="price-suggestion" onclick="setPriceValue(7500)">₹7,500</button>
+                            <button type="button" class="price-suggestion" onclick="setPriceValue(10000)">₹10,000</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="price-preview" id="pricePreview" style="display: none;">
+                    <div class="preview-card">
+                        <h4>Price Preview</h4>
+                        <div class="preview-details">
+                            <span class="preview-venue" id="previewVenue"></span>
+                            <span class="preview-package" id="previewPackage"></span>
+                            <span class="preview-price" id="previewPrice"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-update">
+                        <i class="fas fa-save"></i>
+                        Update Price
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closePriceModal()">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="../JS/owner-dashboard.js"></script>
+</body>
+</html>

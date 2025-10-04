@@ -1,0 +1,23 @@
+
+ARJUN HOTEL - BOOKING RECEIPT
+================================
+
+Booking Confirmation: TEST-123
+Guest Name: Valued Guest
+Hotel Location: ARJUN HOTEL
+Package Type: Deluxe
+
+Check-in Date: Thursday 2 October, 2025
+Check-out Date: Friday 3 October, 2025
+Rooms: 1
+Guests: 2
+
+
+Total Amount: ₹0
+
+Booking Confirmed: 2/10/2025, 6:37:54 pm
+
+Thank you for choosing ARJUN HOTEL!
+Contact: +91 12345 67890
+Email: support@arjunhotel.com
+    

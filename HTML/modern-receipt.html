@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Receipt - ARJUN HOTEL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .receipt-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .receipt-header {
+            background: #6b73ff;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hotel-logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            color: #6b73ff;
+        }
+
+        .receipt-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .receipt-header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .receipt-content {
+            padding: 25px 20px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confirmation-box {
+            background: #f8f9ff;
+            border: 1px solid #e0e4ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-code {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 0.85rem;
+            color: #333;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .payment-summary {
+            background: #6b73ff;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .payment-summary h3 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .payment-summary .amount {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+
+        .footer h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid #e0e0e0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #6b73ff;
+            font-size: 0.7rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: #6b73ff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6b73ff;
+            border: 1px solid #6b73ff;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(107, 115, 255, 0.3);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .receipt-container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            
+            .actions {
+                display: none !important;
+            }
+            
+            .receipt-header {
+                background: #6b73ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .payment-summary {
+                background: #6b73ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="receipt-container">
+        <!-- Header -->
+        <div class="receipt-header">
+            <div class="hotel-logo">
+                <i class="fas fa-building"></i>
+            </div>
+            <h1>ARJUN HOTEL</h1>
+            <p>LUXURY BOOKING RECEIPT</p>
+        </div>
+
+        <!-- Content -->
+        <div class="receipt-content">
+            <!-- Booking Confirmation -->
+            <div class="section">
+                <div class="section-title">BOOKING CONFIRMATION</div>
+                <div class="confirmation-box">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 5px;">Confirmation Code</div>
+                    <div class="confirmation-code" id="confirmation-code">ARJ-1759418507453</div>
+                </div>
+            </div>
+
+            <!-- Guest Information -->
+            <div class="section">
+                <div class="section-title">👤 GUEST INFORMATION</div>
+                <div class="info-item">
+                    <div class="info-label">Guest Name</div>
+                    <div class="info-value" id="guest-name">Priyank Pambhar</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Hotel Location</div>
+                    <div class="info-value" id="hotel-location">Kerala, India</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Booking Date</div>
+                    <div class="info-value" id="booking-date">2/10/2025</div>
+                </div>
+            </div>
+
+            <!-- Stay Details -->
+            <div class="section">
+                <div class="section-title">📅 STAY DETAILS</div>
+                <div class="info-item">
+                    <div class="info-label">Check-in</div>
+                    <div class="info-value" id="checkin-date">Thursday 2 October, 2025</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Check-out</div>
+                    <div class="info-value" id="checkout-date">Friday 3 October, 2025</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Package</div>
+                    <div class="info-value" id="package-type">Silver</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Rooms</div>
+                    <div class="info-value" id="room-guests">2 | Guests: 6</div>
+                </div>
+            </div>
+
+            <!-- QR Code -->
+            <div class="qr-section">
+                <div class="qr-code">
+                    <canvas id="qrcode" width="80" height="80"></canvas>
+                </div>
+                <div style="margin-top: 8px; color: #666; font-size: 0.7rem;">QR CODE</div>
+            </div>
+        </div>
+
+        <!-- Payment Summary -->
+        <div class="payment-summary">
+            <h3>💳 PAYMENT SUMMARY</h3>
+            <div class="amount" id="total-amount">₹4,248</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h4>Thank you for choosing ARJUN HOTEL</h4>
+            <p>Experience luxury and comfort at its finest.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    +91 12345 67890
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    support@arjunhotel.com
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    www.arjunhotel.com
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="printReceipt()">
+                    <i class="fas fa-print"></i>
+                    Print
+                </button>
+                <button class="btn btn-secondary" onclick="downloadPDF()">
+                    <i class="fas fa-download"></i>
+                    PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load receipt data from storage or use sample data
+        window.receiptData = JSON.parse(sessionStorage.getItem('receiptData')) || {
+            bookingId: 'ARJ-1759418507453',
+            guestName: 'Priyank Pambhar',
+            hotelVenue: 'Kerala',
+            checkInDate: '2025-10-02',
+            checkOutDate: '2025-10-03',
+            packageType: 'Silver',
+            numRooms: 2,
+            numGuests: 6,
+            totalAmount: 4248
+        };
+
+        // Populate receipt with data
+        function populateReceipt() {
+            const data = window.receiptData;
+            
+            document.getElementById('confirmation-code').textContent = data.bookingId || 'ARJ-1759418507453';
+            document.getElementById('guest-name').textContent = data.guestName || 'Priyank Pambhar';
+            document.getElementById('hotel-location').textContent = `${data.hotelVenue || 'Kerala'}, India`;
+            document.getElementById('booking-date').textContent = formatDateShort(data.checkInDate || '2025-10-02');
+            document.getElementById('checkin-date').textContent = formatDateLong(data.checkInDate || '2025-10-02');
+            document.getElementById('checkout-date').textContent = formatDateLong(data.checkOutDate || '2025-10-03');
+            document.getElementById('package-type').textContent = data.packageType || 'Silver';
+            document.getElementById('room-guests').textContent = `${data.numRooms || 2} | Guests: ${data.numGuests || 6}`;
+            document.getElementById('total-amount').textContent = `₹${formatAmount(data.totalAmount || 4248)}`;
+        }
+
+        // Generate QR Code
+        function generateQRCode() {
+            const data = window.receiptData;
+            const qrData = `ARJUN HOTEL\nBooking: ${data.bookingId}\nGuest: ${data.guestName}\nAmount: ₹${data.totalAmount}`;
+            
+            try {
+                QRCode.toCanvas(document.getElementById('qrcode'), qrData, {
+                    width: 80,
+                    height: 80,
+                    margin: 1,
+                    color: {
+                        dark: '#333333',
+                        light: '#FFFFFF'
+                    }
+                });
+            } catch (error) {
+                console.error('QR code generation failed:', error);
+            }
+        }
+
+        // Format date functions
+        function formatDateShort(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB');
+        }
+
+        function formatDateLong(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', { 
+                weekday: 'long', 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+        }
+
+        function formatAmount(amount) {
+            if (!amount) return '0';
+            return new Intl.NumberFormat('en-IN').format(amount);
+        }
+
+        function printReceipt() {
+            window.print();
+        }
+
+        function downloadPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                const data = window.receiptData;
+                
+                // Page dimensions
+                const pageWidth = doc.internal.pageSize.width;
+                const pageHeight = doc.internal.pageSize.height;
+                
+                // Header with blue background
+                doc.setFillColor(107, 115, 255);
+                doc.rect(0, 0, pageWidth, 60, 'F');
+                
+                // Hotel logo (simulated)
+                doc.setFillColor(255, 255, 255);
+                doc.rect(pageWidth/2 - 12, 15, 24, 20, 'F');
+                doc.setTextColor(107, 115, 255);
+                doc.setFontSize(14);
+                doc.text('🏢', pageWidth/2 - 3, 28);
+                
+                // Hotel name and title
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('ARJUN HOTEL', pageWidth/2, 45, { align: 'center' });
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+                doc.text('LUXURY BOOKING RECEIPT', pageWidth/2, 52, { align: 'center' });
+                
+                // Content area
+                let y = 75;
+                
+                // Booking Confirmation
+                doc.setFillColor(248, 249, 255);
+                doc.rect(20, y, pageWidth - 40, 25, 'F');
+                doc.setTextColor(51, 51, 51);
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'bold');
+                doc.text('BOOKING CONFIRMATION', 25, y + 10);
+                doc.setFontSize(10);
+                doc.text('Confirmation Code', 25, y + 18);
+                doc.setFontSize(12);
+                doc.text(data.bookingId || 'ARJ-1759418507453', 25, y + 22);
+                
+                y += 35;
+                
+                // Guest Information
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('👤 GUEST INFORMATION', 25, y);
+                y += 10;
+                
+                const guestInfo = [
+                    ['Guest Name', data.guestName || 'Priyank Pambhar'],
+                    ['Hotel Location', `${data.hotelVenue || 'Kerala'}, India`],
+                    ['Booking Date', formatDateShort(data.checkInDate || '2025-10-02')]
+                ];
+                
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9);
+                guestInfo.forEach(([label, value]) => {
+                    doc.setTextColor(102, 102, 102);
+                    doc.text(label, 25, y);
+                    doc.setTextColor(51, 51, 51);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text(value, 120, y);
+                    doc.setFont('helvetica', 'normal');
+                    y += 8;
+                });
+                
+                y += 10;
+                
+                // Stay Details
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('📅 STAY DETAILS', 25, y);
+                y += 10;
+                
+                const stayInfo = [
+                    ['Check-in', formatDateLong(data.checkInDate || '2025-10-02')],
+                    ['Check-out', formatDateLong(data.checkOutDate || '2025-10-03')],
+                    ['Package', data.packageType || 'Silver'],
+                    ['Rooms', `${data.numRooms || 2} | Guests: ${data.numGuests || 6}`]
+                ];
+                
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9);
+                stayInfo.forEach(([label, value]) => {
+                    doc.setTextColor(102, 102, 102);
+                    doc.text(label, 25, y);
+                    doc.setTextColor(51, 51, 51);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text(value, 120, y);
+                    doc.setFont('helvetica', 'normal');
+                    y += 8;
+                });
+                
+                y += 15;
+                
+                // Payment Summary
+                doc.setFillColor(107, 115, 255);
+                doc.rect(20, y, pageWidth - 40, 30, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('💳 PAYMENT SUMMARY', 25, y + 12);
+                doc.setFontSize(18);
+                doc.text(`₹${formatAmount(data.totalAmount || 4248)}`, 25, y + 25);
+                
+                y += 40;
+                
+                // Footer
+                doc.setTextColor(128, 128, 128);
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Thank you for choosing ARJUN HOTEL', pageWidth/2, y, { align: 'center' });
+                doc.setFontSize(8);
+                doc.setFont('helvetica', 'normal');
+                doc.text('Experience luxury and comfort at its finest.', pageWidth/2, y + 8, { align: 'center' });
+                doc.text('📞 +91 12345 67890 | 📧 support@arjunhotel.com', pageWidth/2, y + 16, { align: 'center' });
+                
+                // Save PDF
+                doc.save(`ARJUN_HOTEL_Receipt_${data.bookingId || 'ARJ-1759418507453'}.pdf`);
+                
+            } catch (error) {
+                console.error('PDF generation error:', error);
+                alert('Error generating PDF. Please try printing instead.');
+            }
+        }
+
+        // Initialize receipt on page load
+        window.addEventListener('load', function() {
+            populateReceipt();
+            generateQRCode();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+/* Modern Payment Page Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.payment-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header Styles */
+.payment-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.payment-header .logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.payment-header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.payment-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Booking Summary */
+.booking-summary {
+    padding: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.booking-summary h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.summary-item.total {
+    border-top: 2px solid #667eea;
+    padding-top: 15px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #667eea;
+}
+
+/* Payment Methods */
+.payment-methods {
+    padding: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.payment-methods h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-options {
+    display: grid;
+    gap: 15px;
+}
+
+.payment-option {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+.payment-option:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.payment-option.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f2ff 100%);
+}
+
+.option-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.option-header i {
+    font-size: 1.5rem;
+    color: #667eea;
+    margin-right: 15px;
+}
+
+.option-header span {
+    font-weight: 500;
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.card-icons, .upi-icons, .bank-icons, .wallet-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.card-icons i {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.upi-text, .bank-text, .wallet-text {
+    background: #667eea;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Payment Forms */
+.payment-forms {
+    padding: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.payment-form {
+    display: none;
+}
+
+.payment-form.active {
+    display: block;
+}
+
+.payment-form h4 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+/* UPI Apps */
+.upi-apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.upi-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upi-app:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.upi-app i {
+    font-size: 2rem;
+    color: #667eea;
+}
+
+/* Bank Grid */
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.bank-option {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-weight: 500;
+}
+
+.bank-option:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+/* Wallet Grid */
+.wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.wallet-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.wallet-option:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.wallet-option i {
+    font-size: 2rem;
+    color: #667eea;
+}
+
+/* Security Info */
+.security-info {
+    padding: 30px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.security-badges {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #28a745;
+}
+
+.badge i {
+    font-size: 1.5rem;
+}
+
+.badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Payment Actions */
+.payment-actions {
+    padding: 30px;
+    text-align: center;
+}
+
+.error-message {
+    color: #dc3545;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    display: none;
+}
+
+.pay-button {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0 auto 20px;
+    min-width: 250px;
+}
+
+.pay-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+}
+
+.pay-button:active {
+    transform: translateY(0);
+}
+
+.pay-button .amount {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.payment-note {
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.payment-note i {
+    color: #667eea;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .payment-container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .payment-header {
+        padding: 30px 20px;
+    }
+    
+    .payment-header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .upi-apps {
+        grid-template-columns: 1fr;
+    }
+    
+    .bank-grid,
+    .wallet-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .security-badges {
+        gap: 20px;
+    }
+    
+    .pay-button {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .payment-header .logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .payment-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .booking-summary,
+    .payment-methods,
+    .payment-forms,
+    .security-info,
+    .payment-actions {
+        padding: 20px;
+    }
+}

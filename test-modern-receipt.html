@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Modern Receipt - ARJUN HOTEL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🏨 ARJUN HOTEL Receipt Test</h1>
+        <p>Test the new modern receipt design with sample booking data</p>
+        
+        <h3>Available Receipt Versions:</h3>
+        
+        <a href="HTML/modern-receipt.html" class="btn" target="_blank">
+            📄 Modern Receipt (New Design - Matches Your Image)
+        </a>
+        
+        <a href="HTML/booking-receipt.html" class="btn" target="_blank">
+            📋 Standard Receipt (Updated)
+        </a>
+        
+        <hr style="margin: 30px 0;">
+        
+        <h3>Features Implemented:</h3>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+            <li>✅ Modern blue gradient design matching your image</li>
+            <li>✅ ARJUN HOTEL branding with circular logo</li>
+            <li>✅ QR code generation for booking confirmation</li>
+            <li>✅ Professional PDF download functionality</li>
+            <li>✅ Print-friendly layout</li>
+            <li>✅ Mobile responsive design</li>
+            <li>✅ Sample booking data pre-populated</li>
+        </ul>
+        
+        <hr style="margin: 30px 0;">
+        
+        <p><strong>Note:</strong> The receipts include sample data similar to your image:<br>
+        Guest: Priyank Pambhar | Location: Kerala, India | Package: Silver</p>
+        
+        <button onclick="setupTestData()" class="btn">
+            🔧 Setup Test Booking Data
+        </button>
+    </div>
+
+    <script>
+        function setupTestData() {
+            // Set up sample booking data in localStorage for testing
+            const sampleBooking = {
+                name: "Priyank Pambhar",
+                email: "priyank@example.com",
+                phone: "+91 98765 43210",
+                hotel_venue: "Kerala",
+                package_type: "Silver",
+                num_rooms: 2,
+                num_guests: 6,
+                total_guests: 6,
+                check_in_date: "2025-10-02",
+                check_out_date: "2025-10-03",
+                total_amount: 4248,
+                booking_date: "2025-10-02",
+                parking_facilities: "Yes",
+                special_instructions: "Sea view room preferred",
+                payment_method: "Credit Card"
+            };
+            
+            const samplePayment = {
+                guestName: "Priyank Pambhar",
+                venue: "Kerala",
+                package: "Silver",
+                rooms: 2,
+                guests: 6,
+                checkIn: "2025-10-02",
+                checkOut: "2025-10-03",
+                totalAmount: 4248,
+                bookingId: "ARJ-" + Date.now()
+            };
+            
+            // Store in both localStorage and sessionStorage for compatibility
+            localStorage.setItem('currentBooking', JSON.stringify(sampleBooking));
+            localStorage.setItem('paymentData', JSON.stringify(samplePayment));
+            sessionStorage.setItem('bookingData', JSON.stringify(sampleBooking));
+            sessionStorage.setItem('confirmationCode', samplePayment.bookingId);
+            sessionStorage.setItem('otpCode', '123456'); // Test OTP
+            
+            alert('✅ Test booking data has been set up!\n\nYou can now test the receipts with sample data.\nFor OTP verification, use: 123456');
+        }
+        
+        // Auto-setup test data on page load
+        window.addEventListener('load', function() {
+            setupTestData();
+        });
+    </script>
+</body>
+</html>
